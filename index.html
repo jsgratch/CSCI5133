@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSCI 5133 Information Security Risk Management</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;line-height:1.6;background:#f4f5f8;color:#2b2b2b;overflow-x:hidden}
+.sidebar{position:fixed;left:0;top:0;width:280px;height:100vh;background:linear-gradient(180deg,#14213d 0%,#1f3864 100%);color:#fff;overflow-y:auto;z-index:1000;box-shadow:2px 0 10px rgba(0,0,0,.15)}
+.sidebar-header{padding:30px 20px;background:rgba(0,0,0,.15);border-bottom:3px solid #d4a72c}
+.sidebar-header h1{font-size:1.3em;margin-bottom:5px}.sidebar-header p{font-size:.85em}
+.nav-menu{list-style:none;padding:10px 0}
+.nav-link{display:block;padding:14px 25px;color:#fff;text-decoration:none;transition:all .3s ease;border-left:4px solid transparent;cursor:pointer}
+.nav-link:hover,.nav-link:focus{background:rgba(255,255,255,.08);border-left-color:#d4a72c}
+.nav-link.active{background:rgba(255,255,255,.14);border-left-color:#d4a72c;font-weight:bold}
+.nav-link .number{display:inline-block;width:30px;height:30px;background:rgba(212,167,44,.25);border:1px solid rgba(212,167,44,.6);border-radius:50%;text-align:center;line-height:28px;margin-right:10px;font-size:.9em}
+.main-content{margin-left:280px;min-height:100vh;padding:40px}
+.page{display:none;animation:fadeIn .5s ease;max-width:1000px;margin:0 auto}.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.page-header{background:linear-gradient(135deg,#1f3864 0%,#2b4c7e 100%);color:#fff;padding:40px;border-radius:10px;margin-bottom:30px;box-shadow:0 4px 15px rgba(0,0,0,.2);border-bottom:5px solid #d4a72c}
+.page-header h1{font-size:2.3em;margin-bottom:10px;line-height:1.3}.page-header p{font-size:1.15em}
+.content-section{background:#fff;padding:30px;margin-bottom:20px;border-radius:10px;box-shadow:0 2px 5px rgba(0,0,0,.1)}
+.content-section h2{color:#1f3864;border-bottom:3px solid #d4a72c;padding-bottom:10px;margin-bottom:20px}
+.content-section h3{color:#7a5800;margin:25px 0 15px}
+.content-section p{margin:10px 0}.content-section ul,.content-section ol{margin:10px 0 10px 22px;line-height:1.9}
+.content-section a{color:#1f3864}
+.key-points{background:#f2f5fa;border-left:4px solid #1f3864;padding:20px;margin:20px 0;border-radius:5px}
+.highlight-box{background:#fdf6e3;border:2px solid #d4a72c;border-radius:8px;padding:20px;margin:20px 0}
+table{width:100%;border-collapse:collapse;margin:18px 0}th{background:#1f3864;color:#fff;text-align:left}th,td{padding:10px 14px;border:1px solid #d9dee8;vertical-align:top}tr:nth-child(even) td{background:#f6f8fb}
+ul.checkmarks li{list-style:none}ul.checkmarks li:before{content:"\2713";color:#7a5800;font-weight:bold;margin-right:10px}
+.page-navigation{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding:20px 0}
+.nav-button{background:linear-gradient(135deg,#1f3864 0%,#2b4c7e 100%);color:#fff;border:none;padding:15px 30px;border-radius:8px;font-size:1em;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.2);text-decoration:none;display:inline-block}
+.nav-button:hover{box-shadow:0 0 0 3px #d4a72c}
+.nav-button.prev::before{content:"\2190 "}.nav-button.next::after{content:" \2192"}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
+.card{display:block;text-decoration:none;color:#2b2b2b;background:#f2f5fa;border-left:4px solid #d4a72c;border-radius:6px;padding:16px}.card strong{display:block;color:#1f3864}
+.card:hover{background:#e8edf6}
+@media(max-width:768px){.sidebar{width:100%;height:auto;position:relative}.main-content{margin-left:0;padding:20px}.page-header h1{font-size:1.7em}table{font-size:.9em}}
+@media print{.sidebar,.page-navigation,.skip-link{display:none}.main-content{margin-left:0}.page{display:block!important}}
+.warning-box{background:#fdecea;border-left:4px solid #c62828;padding:18px 20px;margin:20px 0;border-radius:5px}
+.success-box{background:#e8f5e9;border-left:4px solid #2e7d32;padding:18px 20px;margin:20px 0;border-radius:5px}
+.info-box{background:#eaf1fb;border-left:4px solid #2b4c7e;padding:18px 20px;margin:20px 0;border-radius:5px}
+.key-points p,.highlight-box p,.warning-box p,.success-box p,.info-box p{margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;margin:18px 0}
+.gcard{background:#f8f9fc;border:1px solid #d9dee8;border-top:4px solid #d4a72c;border-radius:8px;padding:16px}.gcard strong{color:#1f3864;display:block;margin-bottom:6px}.gcard p{margin:0;font-size:.95em}
+ol.steps{counter-reset:s;list-style:none;margin:15px 0;padding:0}ol.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;margin:8px 0;background:#f6f8fb;border-radius:6px}
+ol.steps li:before{content:counter(s);position:absolute;left:12px;top:8px;width:28px;height:28px;border-radius:50%;background:#1f3864;color:#fff;text-align:center;line-height:28px;font-weight:bold;box-shadow:0 0 0 2px #d4a72c}
+.formula{font-family:Consolas,"Courier New",monospace;background:#f6f8fb;border:1px solid #d9dee8;border-left:4px solid #d4a72c;padding:12px 16px;margin:14px 0;border-radius:4px;font-size:1.05em}
+.tw{overflow-x:auto}
+dl.gloss dt{font-weight:bold;color:#1f3864;margin-top:14px}dl.gloss dd{margin:4px 0 0 0;padding-bottom:10px;border-bottom:1px solid #eee}
+.skip-link{position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:10px 16px;z-index:2000;border:2px solid #1f3864}
+.skip-link:focus{left:10px;top:10px}
+a:focus-visible,button:focus-visible{outline:3px solid #d4a72c;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.page{animation:none}.nav-link,.nav-button{transition:none}}
+</style></head><body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="sidebar" aria-label="Module pages"><div class="sidebar-header"><h1>CSCI 5133 Information Security Risk Management</h1><p>Course Home</p>
+<p style="font-size:.75em;margin-top:10px">Course Material Authored by Dr. Jonathan Gratch<br>Texas Woman's University</p></div>
+<ul class="nav-menu"><li><a class="nav-link active" data-page="intro" href="#intro"><span class="number" aria-hidden="true">i</span>Modules</a></li><li><a class="nav-link" href="index.html"><span class="number" aria-hidden="true">&#8962;</span>Course Home</a></li></ul></nav>
+<main class="main-content" id="main" tabindex="-1">
+<div class="page active" id="intro"><div class="page-header"><h1>CSCI 5133 Information Security Risk Management</h1><p>Course Home</p></div><div class="content-section"><h2>Welcome</h2><p>Every organization takes risks with its information systems, whether it plans for them or not. This course teaches you to do it on purpose: to identify what an organization must protect, judge which threats and weaknesses matter most, choose controls that are worth their cost, and plan for the day something goes wrong anyway.</p><p>The same skills apply whether you work in data science, informatics, or cybersecurity. Anyone who builds, runs, or relies on information systems makes risk decisions; this course helps you make them deliberately and explain them to the people who pay for them.</p></div><div class="content-section"><h2>Course Modules</h2><p>Choose a module. See the course schedule and Canvas for assignments, due dates, and submissions.</p><div class="cards"><a class="card" href="module01.html"><strong>Module 1</strong>Risk Management Fundamentals<br><small>Chapter 1</small></a><a class="card" href="module02.html"><strong>Module 2</strong>Managing Risk: Threats, Vulnerabilities, and Exploits<br><small>Chapter 2</small></a><a class="card" href="module03.html"><strong>Module 3</strong>Understanding and Maintaining Compliance<br><small>Chapter 3</small></a><a class="card" href="module04.html"><strong>Module 4</strong>Developing a Risk Management Plan<br><small>Chapter 4</small></a><a class="card" href="module05.html"><strong>Module 5</strong>Defining Risk Assessment Approaches<br><small>Chapter 5</small></a><a class="card" href="module06.html"><strong>Module 6</strong>Performing a Risk Assessment<br><small>Chapter 6</small></a><a class="card" href="module07.html"><strong>Module 7</strong>Identifying Assets and Activities to Be Protected<br><small>Chapter 7</small></a><a class="card" href="module08.html"><strong>Module 8</strong>Identifying and Analyzing Threats, Vulnerabilities, and Exploits<br><small>Chapter 8</small></a><a class="card" href="module09.html"><strong>Module 9</strong>Risk Mitigation Security Controls Throughout an Organization<br><small>Chapters 9 and 10</small></a><a class="card" href="module10.html"><strong>Module 10</strong>Turning a Risk Assessment Into a Risk Mitigation Plan<br><small>Chapter 11</small></a><a class="card" href="module11.html"><strong>Module 11</strong>Mitigating Risk With a Business Impact Analysis<br><small>Chapter 12</small></a><a class="card" href="module12.html"><strong>Module 12</strong>Mitigating Risk With a Business Continuity Plan<br><small>Chapter 13</small></a><a class="card" href="module13.html"><strong>Module 13</strong>Mitigating Risk With a Disaster Recovery Plan<br><small>Chapter 14</small></a><a class="card" href="module14.html"><strong>Module 14</strong>Mitigating Risk With a Computer Incident Response Team Plan<br><small>Chapter 15</small></a></div></div><div class="content-section"><h2>How Each Module Is Organized</h2><ul class="checkmarks"><li><strong>Introduction:</strong> why the topic matters and what you will learn</li><li><strong>Topic pages:</strong> the main ideas from the reading, with examples</li><li><strong>Real World:</strong> cases that show the ideas in action</li><li><strong>On the Job:</strong> how the topic appears in data science, informatics, and security work</li><li><strong>Key Takeaways:</strong> a summary and questions to check yourself</li><li><strong>This Module:</strong> readings, labs, discussions, assignments, project work, and quizzes</li><li><strong>Key Terms:</strong> a glossary of the vocabulary</li></ul></div><div class="content-section"><h2>The Course Project</h2><p>Across the semester you will build a complete risk management plan for a single organization, one part at a time: an outline and research (Part 1), a risk assessment plan (Part 2), a risk mitigation plan (Part 3), a business impact analysis and business continuity plan (Part 4), and the final risk management plan (Part 5). Each module page tells you how its topics feed the project.</p></div><div class="content-section"><h2>Textbook</h2><p><em>Managing Risk in Information Systems</em>, Fourth Edition (Easttom), with the Jones &amp; Bartlett Learning Cybersecurity Cloud Labs.</p></div></div>
+
+</main><script>
+const links=[...document.querySelectorAll('.nav-link[data-page]')];
+function go(id){if(id==='main'){document.getElementById('main').focus();return;}if(!document.getElementById(id)||!document.getElementById(id).classList.contains('page'))id='intro';
+document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+links.forEach(l=>{const on=l.dataset.page===id;l.classList.toggle('active',on);on?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current');});window.scrollTo(0,0);}
+links.forEach(l=>l.addEventListener('click',e=>{e.preventDefault();location.hash=l.dataset.page;}));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>location.hash=b.dataset.go));
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));go(location.hash.slice(1)||'intro');
+</script></body></html>
